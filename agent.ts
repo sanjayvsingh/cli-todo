@@ -67,12 +67,14 @@ const addTodo = new FunctionTool({
     item: z.string().describe('The exact text of the to-do item to add'),
   }),
   execute: async ({ item }) => {
-    if (todos.some(t => t.task === item)) {
-      return `Error: '${item}' already exists on your list.`;
+    const trimmed = item.trim();
+    if (!trimmed) return 'Error: task cannot be empty.';
+    if (todos.some(t => t.task.toLowerCase() === trimmed.toLowerCase())) {
+      return `Error: '${trimmed}' already exists on your list.`;
     }
-    todos.push({ task: item, status: 'open' });
+    todos.push({ task: trimmed, status: 'open' });
     saveTodos();
-    return `Added '${item}'.`;
+    return `Added '${trimmed}'.`;
   },
 });
 
@@ -85,6 +87,7 @@ const completeTodo = new FunctionTool({
   execute: async ({ item }) => {
     const todo = todos.find(t => t.task === item);
     if (!todo) return `Error: '${item}' was not found on your list.`;
+    if (todo.status === 'done') return `'${item}' is already done.`;
     todo.status = 'done';
     saveTodos();
     return `Marked '${item}' as done.`;
@@ -129,7 +132,9 @@ Action rules:
 - User asks to see the list → call format_list, then paste its exact return value into your reply with no changes — no dashes, no bullets, no extra formatting
 - User asks for JSON or raw data → call list_todos and display it
 
-complete_todo requires an EXACT string match. Always look up the list first if the user's wording might differ from how the item was originally added. If you are highly confident in the match (e.g. "milk" clearly maps to "Buy Milk"), complete it directly. If you are only somewhat confident, confirm with the user before calling complete_todo.`,
+complete_todo requires an EXACT string match. Always look up the list first if the user's wording might differ from how the item was originally added. If you are highly confident in the match (e.g. "milk" clearly maps to "Buy Milk"), complete it directly. If you are only somewhat confident, confirm with the user before calling complete_todo.
+
+Always reply with a text message after every user input — never produce a silent response. If a tool returns an error, relay it to the user.`,
   tools: [addTodo, completeTodo, listTodos, formatList],
 });
 
