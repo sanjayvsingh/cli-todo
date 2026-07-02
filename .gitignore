@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Runtime data
+todos.json
+
+# Sensitive
+keys.env
+
+# Assignment doc (not part of the submission)
+ButterflyMX_Take_Home.md

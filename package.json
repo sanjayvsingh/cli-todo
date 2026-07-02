@@ -1,0 +1,18 @@
+{
+  "name": "butterflymx-todo-agent",
+  "type": "module",
+  "scripts": {
+    "start": "tsx agent.ts",
+    "start:verbose": "tsx agent.ts --verbose"
+  },
+  "dependencies": {
+    "@google/adk": "latest",
+    "dotenv": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@google/adk-devtools": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}
